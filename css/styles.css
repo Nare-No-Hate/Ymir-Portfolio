@@ -1,15 +1,10 @@
 
-/* =================================
-   NARE NO HATE.DEV - IDENTIDAD VISUAL
-   Inspiración: NieR:Automata
-================================= */
-
-/* 1. TIPOGRAFÍA */
+/* =================
+   NARE NO HATE.DEV
+===================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
 
-
-/* 2. VARIABLES */
 
 :root {
     --color-background: #D8D2C2;
@@ -18,9 +13,6 @@
     --color-accent: #927747;
     --color-panel: #C5BEAD;
 }
-
-
-/* 3. CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
@@ -48,7 +40,6 @@ h3 {
 main {
     flex: 1;
 }
-
 
 /* =================================
    4. MENÚ PRINCIPAL
@@ -88,9 +79,6 @@ main {
     opacity: 0.5;
 }
 
-
-/* Navegación */
-
 .menu {
     display: flex;
     flex-direction: column;
@@ -118,8 +106,6 @@ main {
 .menu a.activo {
     color: var(--color-accent);
 }
-
-/* Indicador del menú */
 
 .menu a::before {
     content: "›";
@@ -160,8 +146,6 @@ main {
     line-height: 1.8;
 }
 
-/* Títulos principales */
-
 .pantalla h2 {
     font-family: 'Cinzel', serif;
     font-size: 28px;
@@ -174,8 +158,6 @@ main {
     padding-bottom: 15px;
 }
 
-/* Subtítulos */
-
 .pantalla h3 {
     font-family: 'Cinzel', serif;
     font-size: 17px;
@@ -185,8 +167,6 @@ main {
     margin-top: 30px;
     margin-bottom: 12px;
 }
-
-/* Párrafos */
 
 .pantalla p {
     color: var(--color-secondary);
@@ -240,8 +220,6 @@ main {
    8. ENLACES Y BOTONES
 ================================= */
 
-/* Enlaces generales */
-
 .pantalla a {
     color: var(--color-accent);
     text-decoration: none;
@@ -250,8 +228,6 @@ main {
 .pantalla a:hover {
     color: var(--color-text);
 }
-
-/* Botón volver al menú */
 
 .pantalla a.volver-menu {
     display: table;
@@ -270,7 +246,6 @@ main {
     background-color: var(--color-panel);
 }
 
-/* Botones de GitHub y correo */
 
 .pantalla a.boton-github {
     display: table;
@@ -393,8 +368,6 @@ footer {
    12. EFECTOS Y ANIMACIONES
 ================================= */
 
-/* Transición de los enlaces */
-
 .menu a,
 .volver-menu,
 .boton-github {
@@ -404,7 +377,6 @@ footer {
                 letter-spacing 0.3s ease;
 }
 
-/* Aparición de las pantallas */
 
 @keyframes fadeIn {
     from {
@@ -423,14 +395,10 @@ footer {
    13. ACCESIBILIDAD
 ================================= */
 
-/* Indicador al navegar con teclado */
-
 a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
 }
-
-/* Reducir movimiento si el visitante lo solicita */
 
 @media (prefers-reduced-motion: reduce) {
     *,
