@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>To-Do | Gestor de tareas</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- ENCABEZADO -->
+
+        <header>
+            <h1>To-Do</h1>
+            <p>Organiza tus tareas y mantén tus objetivos en orden.</p>
+        </header>
+
+
+        <!-- PANEL PRINCIPAL -->
+
+        <section class="panel-tareas">
+
+
+            <!-- ESTADÍSTICAS -->
+
+            <div class="panel-estadisticas">
+
+                <div class="estadistica">
+                    <span id="total-tareas">0</span>
+                    <p>TOTAL</p>
+                </div>
+
+                <div class="estadistica">
+                    <span id="tareas-pendientes">0</span>
+                    <p>PENDIENTES</p>
+                </div>
+
+                <div class="estadistica">
+                    <span id="tareas-completadas">0</span>
+                    <p>COMPLETADAS</p>
+                </div>
+
+            </div>
+
+
+            <!-- BARRA DE PROGRESO -->
+
+            <div class="progreso-tareas">
+
+                <div class="progreso-titulo">
+                    <span>PROGRESO DE OPERACIÓN</span>
+                    <span id="porcentaje-progreso">0%</span>
+                </div>
+
+                <div class="barra-progreso">
+                    <div id="relleno-progreso"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ENCABEZADO DE TAREAS -->
+
+            <h2>Mis tareas</h2>
+
+            <p class="descripcion">
+                Organiza tus actividades pendientes.
+            </p>
+
+
+            <!-- FORMULARIO -->
+
+            <div class="formulario-tareas">
+
+                <input
+                    type="text"
+                    id="entrada-tarea"
+                    placeholder="Escribe una nueva tarea..."
+                >
+
+                <select id="prioridad-tarea">
+                    <option value="baja">BAJA</option>
+                    <option value="media" selected>MEDIA</option>
+                    <option value="alta">ALTA</option>
+                </select>
+
+                <button id="boton-agregar">
+                    AGREGAR
+                </button>
+
+            </div>
+
+
+            <!-- LISTA DE TAREAS -->
+
+            <ul id="lista-tareas"></ul>
+
+            <!-- FILTROS -->
+
+            <div class="filtros-tareas">
+
+                <button class="filtro activo" data-filtro="todas">
+                    Todas
+                </button>
+
+                <button class="filtro" data-filtro="pendientes">
+                    Pendientes
+                </button>
+
+                <button class="filtro" data-filtro="completadas">
+                    Completadas
+                </button>
+
+                <button id="boton-ordenar" type="button" aria-label="Ordenar por prioridad">
+                    Prioridad <span id="flecha-orden">↑</span>
+                </button>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

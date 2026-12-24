@@ -1,0 +1,636 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+
+/* =================================
+   VARIABLES Y CONFIGURACIÓN
+================================= */
+
+:root {
+    --color-background: #D8D2C2;
+    --color-text: #393832;
+    --color-secondary: #777365;
+    --color-accent: #927747;
+    --color-panel: #C5BEAD;
+    --color-light: #E8E2D3;
+    --color-border: rgba(146, 119, 71, 0.65);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Cormorant Garamond', serif;
+    background-image:
+        radial-gradient(
+            circle at center,
+            transparent 45%,
+            rgba(57, 56, 50, 0.07) 100%
+        );
+}
+
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+header {
+    text-align: center;
+    padding: 55px 20px 30px;
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: 7px;
+    color: var(--color-text);
+    margin: 0 0 12px;
+}
+
+header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: var(--color-secondary);
+    margin: 0;
+}
+
+
+/* =================================
+   CONTENEDOR PRINCIPAL
+================================= */
+
+main {
+    width: 90%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 25px 0 60px;
+}
+
+.panel-tareas {
+    position: relative;
+    background-color: rgba(197, 190, 173, 0.75);
+    padding: 35px;
+    border: 1px solid var(--color-border);
+    margin-top: 15px;
+    box-shadow: 0 5px 20px rgba(57, 56, 50, 0.08);
+}
+
+.panel-tareas::before,
+.panel-tareas::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background-color: var(--color-border);
+}
+
+.panel-tareas::before {
+    top: 10px;
+}
+
+.panel-tareas::after {
+    bottom: 10px;
+}
+
+
+/* =================================
+   TÍTULOS DEL PANEL
+================================= */
+
+.panel-tareas h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--color-text);
+    text-align: center;
+    margin: 5px 0 12px;
+}
+
+.descripcion {
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--color-secondary);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* =================================
+   PANEL DE ESTADÍSTICAS
+================================= */
+
+.panel-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--color-border);
+    background-color: rgba(216, 210, 194, 0.45);
+    margin-bottom: 25px;
+}
+
+.estadistica {
+    text-align: center;
+    padding: 17px 8px;
+}
+
+.estadistica:not(:last-child) {
+    border-right: 1px solid var(--color-border);
+}
+
+.estadistica span {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+.estadistica p {
+    margin: 6px 0 0;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--color-secondary);
+}
+
+
+/* =================================
+   BARRA DE PROGRESO
+================================= */
+
+.progreso-tareas {
+    margin: 0 2px 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.progreso-titulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--color-secondary);
+}
+
+#porcentaje-progreso {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(119, 115, 101, 0.2);
+    border: 1px solid rgba(146, 119, 71, 0.35);
+    overflow: hidden;
+}
+
+#relleno-progreso {
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-accent);
+    transition: width 0.4s ease;
+}
+
+
+/* =================================
+   FORMULARIO
+================================= */
+
+.formulario-tareas {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.formulario-tareas input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.formulario-tareas input::placeholder {
+    color: var(--color-secondary);
+    opacity: 0.8;
+}
+
+.formulario-tareas input:focus {
+    border-color: var(--color-text);
+}
+
+
+/* SELECTOR DE PRIORIDAD */
+
+.formulario-tareas select {
+    flex-shrink: 0;
+    padding: 12px 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.formulario-tareas select:focus {
+    border-color: var(--color-text);
+}
+
+.formulario-tareas select option {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+
+/* BOTÓN AGREGAR */
+
+.formulario-tareas button {
+    flex-shrink: 0;
+    padding: 12px 22px;
+    border: 1px solid var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-light);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.formulario-tareas button:hover {
+    background-color: var(--color-text);
+    border-color: var(--color-text);
+}
+
+
+/* =================================
+   LISTA DE TAREAS
+================================= */
+
+#lista-tareas {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+
+#lista-tareas li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background-color: rgba(216, 210, 194, 0.75);
+    border: 1px solid var(--color-border);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    color: var(--color-text);
+    font-size: 18px;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+#lista-tareas li:hover {
+    background-color: var(--color-light);
+    border-color: var(--color-accent);
+}
+
+
+/* =================================
+   CONTENIDO DE TAREA
+================================= */
+
+.contenido-tarea {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.texto-tarea {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    order: 2;
+    border-left: 1px solid var(--color-border);
+    padding-left: 5px;
+}
+
+
+/* TAREAS COMPLETADAS */
+
+#lista-tareas li.completada .texto-tarea {
+    text-decoration: line-through;
+    color: var(--color-secondary);
+    opacity: 0.7;
+}
+
+
+/* =================================
+   INDICADOR DE BATERÍA VERTICAL
+================================= */
+
+.indicador-bateria {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    position: relative;
+    flex-shrink: 0;
+    order: 1;
+    width: 13px;
+    height: 20px;
+    padding: 2px;
+    margin-right: 5px;
+    border: 1px solid var(--color-accent);
+    border-radius: 2px;
+}
+
+.indicador-bateria::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 3px;
+    width: 5px;
+    height: 2px;
+    background-color: var(--color-accent);
+}
+
+.indicador-bateria span {
+    width: 100%;
+    height: 3px;
+    min-height: 3px;
+    flex: 0 0 3px;
+}
+
+.prioridad-baja span:nth-child(3) {
+    background-color: var(--color-accent);
+}
+
+.prioridad-media span:nth-child(n+2) {
+    background-color: var(--color-accent);
+}
+
+.prioridad-alta span {
+    background-color: var(--color-accent);
+}
+
+
+/* =================================
+   EDICIÓN DE TAREAS
+================================= */
+
+.entrada-edicion {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--color-accent);
+    background-color: var(--color-light);
+    color: var(--color-text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    outline: none;
+}
+
+.entrada-edicion:focus {
+    border-color: var(--color-text);
+}
+
+.selector-edicion {
+    padding: 7px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    outline: none;
+}
+
+
+/* =================================
+   BOTONES DE ACCIÓN
+================================= */
+
+.acciones-tarea {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    order: 2;
+    border-left: 1px solid var(--color-border);
+    padding-left: 12px;
+}
+
+.acciones-tarea button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    color: var(--color-secondary);
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.acciones-tarea button:hover {
+    color: var(--color-accent);
+    transform: scale(1.12);
+}
+
+
+/* =================================
+   FILTROS
+================================= */
+
+.filtros-tareas {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filtros-tareas button {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 8px 5px;
+    color: var(--color-secondary);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filtros-tareas button:hover {
+    color: var(--color-accent);
+}
+
+.filtros-tareas button.activo {
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-accent);
+}
+
+
+/* =================================
+   ORDENAMIENTO POR PRIORIDAD
+================================= */
+
+#boton-ordenar {
+    padding: 8px 14px;
+    background-color: transparent;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+#boton-ordenar:hover {
+    background-color: var(--color-panel);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+#boton-ordenar:active {
+    transform: scale(0.94);
+}
+
+#flecha-orden {
+    display: inline-block;
+    transition: transform 0.8s ease-in-out;
+}
+
+#flecha-orden.girar {
+    transform: rotate(180deg);
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 40px 15px 25px;
+    }
+
+    header h1 {
+        font-size: 29px;
+        letter-spacing: 5px;
+    }
+
+    header p {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    main {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .panel-tareas {
+        padding: 30px 18px;
+    }
+
+    .estadistica {
+        padding: 14px 5px;
+    }
+
+    .estadistica span {
+        font-size: 21px;
+    }
+
+    .estadistica p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .progreso-titulo {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .formulario-tareas {
+        gap: 7px;
+    }
+
+    .formulario-tareas input {
+        padding: 11px;
+        font-size: 15px;
+    }
+
+    .formulario-tareas select {
+        padding: 10px 5px;
+        font-size: 9px;
+    }
+
+    .formulario-tareas button {
+        padding: 11px 13px;
+        font-size: 10px;
+    }
+
+    #lista-tareas li {
+        gap: 9px;
+        padding: 12px 10px;
+        font-size: 16px;
+    }
+
+    .acciones-tarea {
+        gap: 6px;
+        padding-left: 8px;
+    }
+
+    .filtros-tareas {
+        gap: 12px;
+    }
+
+    .filtros-tareas button {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    #boton-ordenar {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+}
