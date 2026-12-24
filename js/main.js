@@ -31,6 +31,9 @@ function cambiarPantalla(idPantalla) {
 
     // Mostramos la pantalla seleccionada
     pantallaSeleccionada.classList.add("activa");
+ 
+    // Actualizamos la dirección URL
+history.replaceState(null, "", "#" + idPantalla);
 
     // Quitamos la selección anterior del menú
     enlacesMenu.forEach(function(enlace) {
@@ -88,5 +91,21 @@ enlacesVolver.forEach(function(enlace) {
         cambiarPantalla("inicio");
 
     });
+
+});
+
+// =================================
+// RESTAURAR PANTALLA AL CARGAR
+// =================================
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    const pantallaGuardada = window.location.hash.substring(1);
+
+    if (pantallaGuardada) {
+        cambiarPantalla(pantallaGuardada);
+    } else {
+        cambiarPantalla("inicio");
+    }
 
 });
